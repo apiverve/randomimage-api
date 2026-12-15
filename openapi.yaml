@@ -1,0 +1,111 @@
+openapi: 3.0.4
+info:
+  title: Random Image
+  description: >-
+    Random Image returns a random photo from a curated set of about 275
+    public-domain and CC0 photos in five categories: nature, city, animals, food
+    and abstract. Each result is a download link to our own copy with its width
+    and height, in a small (500px) or medium (1280px) size. Paid plans add
+    custom sizes up to 1920px and up to 5 images per call.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/randomimage:
+    get:
+      summary: Random Image
+      description: Get a random public-domain or CC0 photo, optionally by category and size
+      operationId: randomimage
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+          required: false
+          description: Category to pick from
+          example: nature
+        - name: size
+          in: query
+          schema:
+            type: string
+          required: false
+          description: small (500px wide) or medium (1280px wide)
+          example: medium
+        - name: width
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: >-
+            Custom maximum width in pixels (16-1920); the image is resized to
+            fit, never cropped
+          example: 800
+        - name: height
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: Custom maximum height in pixels (16-1920)
+          example: 600
+        - name: count
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: Number of distinct images to return (1-5)
+          example: 3
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  category: nature
+                  count: 1
+                  images:
+                    - id: 7adc6dcc35ca
+                      category: nature
+                      title: Rocks El Torcal de Antequera karst Andalusia Spain
+                      license: CC0
+                      url: https://storage.googleapis.com/apiverve/APIResources/randomimage/7adc6dcc35ca/medium.jpg?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Expires=172800&X-Goog-Signature=...
+                      width: 1280
+                      height: 852
+                      format: jpg
+                  expiresAt: '2026-12-09T22:18:15.178Z'
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
